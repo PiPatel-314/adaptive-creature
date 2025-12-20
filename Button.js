@@ -1,5 +1,5 @@
 devMode.addEventListener('input', () => {
-hope = parseFloat(devMode.value) || 0
+eval(devMode.value)
 updateDisplays()
 })
 
@@ -306,6 +306,37 @@ heartLarge.addEventListener('input', () => {
 heartSize = 2
 heartBloodMult = 0.75
 })
+
+eyeRegularUnlock.addEventListener('click', () => {
+if (dna >= 1) {
+dna -= 1
+eyeRegularUnlock.style.display = 'none'
+eyeRegular.style.display = 'inline-block'
+eyeRegularDescrip.style.display = 'inline-block'
+}
+})
+eyeHexagonalUnlock.addEventListener('click', () => {
+if (dna >= 1) {
+eyeHexagonalUnlock.style.display = 'none'
+eyeHexagonal.style.display = 'inline-block'
+eyeHexagonalDescrip.style.display = 'inline-block'
+}
+})
+
+heartLargeUnlock.addEventListener('click', () => {
+if (dna >= 1) {
+dna -= 1
+heartLargeUnlock.style.display = 'none'
+heartLarge.style.display = 'inline-block'
+heartLargeDescrip.style.display = 'inline-block'
+}})
+brainLargeUnlock.addEventListener('click', () => {
+if (dna >= 1) {
+brainLargeUnlock.style.display = 'none'
+brainLarge.style.display = 'inline-block'
+brainLargeDescrip.style.display = 'inline-block'
+}
+})
 /*------------Ability upgrades----------*/
 sprayAttack.addEventListener('click', () => {
 if (tissue >= 5) {
@@ -325,10 +356,63 @@ tissue -= 20
 sprayCooldownMult += 1
 }
 })
+
 /*-------------Dragging objects------------*/
-abilitieSelectHolder.addEventListener('dragstart', () => {
-if (event.target.classList.contains('drag')) {
-event.target.textContent = 'Put me down!!!!!'
-draggedObject = event.target.id
-}
+let draggedAbility = null;
+
+// Handle drag start
+abilitieSelectHolder.addEventListener('dragstart', (event) => {
+  if (event.target.classList.contains('drag')) {
+	const rawId = event.target.id;
+    const mappedId = abilityIdMap[rawId] || rawId;
+    draggedObject = event.target;
+
+    // Map to correct ability ID
+   // const mappedId = abilityIdMap[draggedObject.id] || draggedObject.id;
+
+    // Find the actual ability object from your array
+    draggedAbility = abilities.find(a => a.id === mappedId);
+	console.log("Drag started:", { rawId, mappedId, draggedAbility });
+
+    // Reset drop feedback
+    draggedObject.addEventListener('dragend', () => {
+      draggedObject = null;
+      draggedAbility = null;
+    });
+  }
+});
+
+// Handle drag over (allow drop)
+abilitieSelectGrabber.addEventListener('dragover', (event) => {
+  if (event.target.classList.contains('slot')) {
+    event.preventDefault();
+  }
+});
+
+// Handle drop into a slot
+abilitieSelectGrabber.addEventListener('drop', (event) => {
+
+  if (event.target.classList.contains('slot') && draggedObject && draggedAbility) {
+    event.preventDefault();
+
+    // Move the dragged ability into the slot
+    draggedObject.remove();
+    event.target.appendChild(draggedObject);
+
+    // Mark it as slotted
+    draggedAbility.slotted = true;
+
+    // Store the slot reference
+    event.target.dataset.abilityId = draggedAbility.id;
+
+    // For backward compatibility (if your showTab relies on slotOneHold)
+    //slotOneHold = draggedAbility.abilityDiv;
+
+    draggedObject.textContent = draggedAbility.name;
+  }
+});
+
+sporeUnlock.addEventListener('click', () => {
+story(3)
 })
+
