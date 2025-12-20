@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Simple Counter</title>
+<style>
+  body{font-family:Arial, sans-serif;display:flex;height:100vh;background:#f0f0f0;padding:20px;gap:20px;box-sizing:border-box}
+  .card{background:#fff;padding:24px;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.08);width:320px}
+  h1{font-size:1.6rem;margin:0 0 12px}
+  h2{margin:6px 0}
+  button{display:inline-block;padding:10px 14px;border-radius:6px;border:none;background:#007BFF;color:#fff;cursor:pointer;margin:6px 0}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .will{display:none} /* hidden until unlocked */
+  ul{padding-left:18px;margin:8px 0}
+  .small{font-size:.9rem}
+.first {
+  display: grid;
+  grid-template-columns: 320px 1fr; /* left fixed column matches .card width */
+  gap: 20px;
+  align-items: start;
+  width: auto;
+  box-sizing: border-box;
+}
+.drag {
+cursor: move;
+}
+.prestige{display:none}
+.hidden-organ{display:none}
+#brain-div { display: none; }
+#unblood-value { display: none; }
+#explore-div { display: none; }
+#ability-div { display: none; }
+#blood-total {display: none; }
+#combat-div {display: none; }
+#evolve {display: none;}
+#upgrade-stuff-thing{
+max-Height: 500px;
+overflow: auto;
+}
+#notification-window {
+ display: none;
+ position: absolute;
+  top: 50px;
+  margin-top: 100px;
+  margin-left: 50px;
+  z-index: 100;
+  width: auto;       /* fills the left grid column */
+  box-sizing: border-box;
+}
+#run {width: auto;
+  box-sizing: border-box;
+max-Width: 600px;
+}
+#explore-div,
+#spray-div {
+  display: none;
+}
+#abilitie-select-holder{max-Height: 200px;
+overflow: auto;
+
+}
+#brain-div {max-Height: 200px;
+max-Width: 600px;
+overflow: auto;
+}
+
+.slot {padding:8px 12px; border-radius:6px; border:1px solid #ddd; background:#fff;}
+.tabs { display:flex; gap:8px; margin-bottom:12px; }
+.tab-btn { padding:8px 12px; border-radius:6px; border:1px solid #ddd; background:#fff; cursor:pointer; color:#000; }
+.tab-btn.active { background:#007BFF; color:#fff; border-color:#007BFF; }
+.tab-panel { display:block; } /* we toggle via inline style or JS */
+</style>
+</head>
+<body>
+<div class="tabs">
+  <button class="tab-btn active" data-tab="main" id="main-tab">Main</button>
+  <button class="tab-btn" data-tab="abilities" id="abilitie-tab">Abilities</button>
+  <button class="tab-btn" data-tab="combat" id="comabat-tab>Combat</button>
+  <button class="tab-btn" data-tab="story" id="story-tab">Logs</button>
+  <button class="tab-btn" data-tab="body">Body</button>
+  <button class="tab-btn" data-tab="class">Class</button>
+</div>
+<!-- Main Panel -->
+<div id="panel-main" class="tab-panel" style="display:block">
+	<button id="evolve">Connect to the wifi</button>
+
+  <div class="first">
+   <div id="upgrade-stuff-thing">
+    <div class="card" id="blood-display">
+      <h1>????</h1>
+      <h2 id="blood-value">Blood: 0.00</h2>
+      <h2 id="unblood-value">Unoxygenated Blood: 0.00</h2>
+      <h2 id="blood-total">Blood total: 0</h2>
+      <h2 id="will-value">Will: 0.00</h2>
+      <div id="counter-value"></div>
+      <button id="increment-btn">Stop bleeding (gain Will)</button>
+      <button id="purchase-btn">Revive / Start</button>
+    </div>
+
+    <div class="card" id="run">
+      <button id="will-blood" class="will">Restores blood: 1 Will</button>
+      <button id="hope-mult" class="will">Doubles this run’s hope gain: 5 Will</button>
+      <button id="blood-produce" class="will">Produce blood: 10 Will</button>
+      <div style="margin-top:12px">
+        <ul>
+          <li><h2 id="hope-value" class="small">Hope: 0.00</h2></li>
+          <li><button id="will-gain" class="small">Increase will gain: 0.10 Hope</button></li>
+          <li><button id="blood-gain" class="small">Increase starting blood: 1 Hope</button></li>
+          <li><button id="will-upgrade" class="small">Discover will upgrades: 5 Hope</button></li>
+          <li><button id="blood-drain" class="small">Reduce blood drain: 10 Hope</button></li>
+          <li><button id="btn-blood-gain" class="small">Increase blood gain: 20 Hope</button></li>
+          <li><input type="text" id="dev-mode"></li>
+        </ul>
+      </div>
+
+      <div class="card prestige first" id="prestige-div">
+        <button id="evolve">Evolve</button>
+        <div id="prestigeTwo">
+          <h2 id="mutagen-label">Mutagen: 0</h2>
+          <button id="brain-unlock">Unlock the mind</button>
+        </div>
+
+        <div id="brain-div">
+          <h2 id="thought-label">Thoughts: 0</h2>
+          <input type="checkbox" id="think-btn">Think</input>
+	<button id="thought-blood-product">Increase blood production: 2 Thoughts</button>
+          <button id="explore-Btn">Unlock exploration: 5 Thoughts</button>
+          <button id="see-blood">Unlock blood type: 10 Thoughts</button>
+		<button id="acid-unlock">Unlock combat ability: 5 Thoughts</button>
+		<button id="thought-ability-unlock">Unlock thought ability: 20 Thoughts</button>
+<button id="thought-product">Increase thought production: 5 Thoughts</button>
+<button id="evolution-unlock">Unlock evolution: 100 Thoughts</button>
+		</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Abilities Panel -->
+<div id="panel-abilities" class="tab-panel">
+<div class="card">
+<h3 id="tissue-counter">Tissue: 0</h3>
+</div>
+<div id="abilitie-upgrade-div">
+<ul>
+<li><button id="acid-attack">Increase acid sprays attack: 5 tissue </button> </li>
+<li><button id="acid-speed">Increase acid sprays speed: 10 tissue</button></li>
+<li><button id="acid-cooldown">Reduce acid sprays cooldown: 5 tissue</button></li>
+</ul>
+</div>
+<div id="abilitie-select-holder">
+<div id="spray" class="drag" draggable="true" class="card"><details><summary>Spray attack</summary><div> cost: 2 cooldown: 3 does 1 damage to the closest enemy</div></details></div>
+<div id="explore" class="drag" draggable="true"><details><summary>Explore</summary><div>cost: 3 cooldown: 2 effect: explore the empty halls<div></details></div>
+<div  id="crit" class="drag" draggable="true"><details><summary>Find weak points</summary><div>cost 5 cooldown: 1 effect:increase crit chance</div></details></div>
+<div id="heal" class="drag" draggable="true">ha</div>
+</div>
+
+<div id="abilitie-select-grabber">
+<div id="slot1" class="slot">Slot 1:</div>
+<div id="slot2" class="slot">Slot 2:</div>
+<div class="slot" id="slot3">Slot</div>
+</div> 
+ </div>
+
+<!-- Combat Panel -->
+<div id="panel-combat" class="tab-panel">
+	<div id="ability-display">
+	<div id="slotOne-holder"></div>
+	</div>
+ <div class="card" id="ability-div">
+    <div id="explore-div">
+	<h3>Explore</h3>
+       <input id="explore-auto" type="range" min="0.0" max="5.0" value="0.0" class="slider"></input>
+      <h3 id="explore-count">Blood automation: 0/second</h3>
+      <h3 id="explore-value">0/1</h3>
+    </div>
+
+    <div id="spray-div">
+      <h3>Acid spray</h3>
+      <input id="spray-auto" type="range" min="0" max="10" value="0" class="slider"></input>
+      <h3 id="spray-count">Blood automation: 0/second</h3>
+      <h3 id="spray-value">0/2</h3>
+    </div>
+    <div id="crit-div">
+	<h3>Find weak points</h3>
+	<input id="crit-auto" type="range" min="0" max="10" value="0" class="slider"></input>
+	<h3 id="crit-count">Blood automation: 0/second</h3>
+	<h3 id="crit-value">0/3</h3>
+  </div>
+	<div id="heal-div">
+	<h3>Bind wounds</h3>
+	<input id="heal-auto" type="range" min="0" max="10" value="0" class="slider"></input>
+	<h3 id="heal-count">Blood automation: 0/second</h3>
+	<h3 id="heal-value">0/3</h3>
+  </div>
+	<div id="map-div"></div>
+
+  <div id="combat-panel" class="card">
+    <div id="player-panel">
+    <h3 id="combat-total-blood">Blood:0/0</h3>
+    <h3 id="combat-oxy-blood">Oxy blood: 0/0</h3>
+</div>
+    <div id="monster-panel">
+    <h3 id="monster-name">Rat</h3>
+    <h3 id="monster-health">5/5</h3>
+    <h3 id="monster-attack">0/3</h3>
+    </div>
+  </div>
+</div>
+</div>
+<!-- Story Panel -->
+<div id="panel-story" class="tab-panel">
+  <div class="card">
+    <p id="story-text">You're bleeding out</p>
+  </div>
+</div>
+<div id="panel-body" class="tab-panel">
+<div class="card">
+<h3 id="dna-display">DNA: 0</h3>
+</div>
+<div class="card">
+<ul>
+<li><input name="heart" type="radio" id="heart-regular" checked>Heart: regular stats</input></li>
+<li>
+  <input name="heart" type="radio" id="heart-large" class="hidden-organ">
+  <label for="heart-large" id="heart-large-descrip" class="hidden-organ">Large heart: Blood capacity ×2, blood production ×0.5</label>
+  <button id="heart-large-unlock">Unlock large heart: 1 DNA</button>
+</li>
+</ul>
+</div>
+<div class="card">
+<ul>
+<li><input name="brain" type="radio" id="brain-regular" checked>Brain: regular stats</input></li>
+<li>
+<input id="brain-large" name="brain" type="radio" class="hidden-organ"><label for="brain-large" id="brain-large-descrip"class="hidden-organ">Large brain: Thought upgrades / 10                    Blood loss from thinking X 2</label><button id="brain-large-unlock">Unlock large brain: 1 DNA</button>
+</li>
+</ul>
+</div>
+<div class="card">
+<ul>
+<li><input name="eye" type="radio" id="eye-regular" class="hidden-organ"><label for="eye-regular" id="eye-regular-descrip" class="hidden-organ">Eyes: unlock the map</label><button id="eye-regular-unlock">Unlock eyes: 1 DNA</button>
+</li>
+<li><input name="eye" type="radio" id="eye-hexagonal" class="hidden-organ"><label for="eye-hexagonal" id="eye-hexagonal-display"class="hidden-organ">Hexagonal eyes: unlock new drops for exploring</label><button id="eye-hexagonal-unlock">Unlock hexagonal eyes: 1 DNA</button></li>
+</ul>
+</div>
+</div>
+<div id="panel-class" class="tab-panel">
+<button id="spore-unlock-button"></button>
+
+</div>
+<div id="notification-window" class="card">
+<h3 id="notif-title"></h3>
+<p id="notif-text"></p>
+<button id="notif-opt-1"></button>
+<button id="notif-opt-2"></button>
+<div id="single-window" class="card">
+<p id="single-window-text"></p>
+<button id="single-window-confirm">OK</button>
+<div>
+</div>
+<script src="Variables.js"></script>
+<script src="Objects.js"></script>
+<script src="combat.js"></script>
+<script src="RunningFunction.js"></script>
+<script src="Button.js"></script>
+<script src="Robbed.js"></script>
+</body>
+</html>
